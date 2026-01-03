@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبارات اللغة العربية - الصف الرابع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="background-pattern" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="hero__content container">
+      <div>
+        <div class="hero__logo-inline">
+          <img src="الصور/مدرسة الطالب الذكي.png" alt="شعار مدرسة الطالب الذكي">
+        </div>
+        <p class="eyebrow">الصف الرابع</p>
+        <h1>اختبارات اللغة العربية للصف الرابع</h1>
+        <p class="lead">منصة تعليمية بسيطة لمراجعة مهارات النحو والإملاء والفهم القرائي والمفردات والتعبير.</p>
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="#home">ابدأ الآن</a>
+          <a class="btn btn-ghost" href="#about">تعرف على الأقسام</a>
+        </div>
+      </div>
+      <div class="hero__card" id="about">
+        <h3>فروع الاختبار</h3>
+        <ul>
+          <li>النحو</li>
+          <li>الإملاء</li>
+          <li>الفهم القرائي</li>
+          <li>المفردات</li>
+          <li>التعبير</li>
+        </ul>
+        <p class="note">كل البيانات مخزّنة محليًا في المتصفح دون الحاجة للإنترنت بعد التحميل.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="card">
+      <div class="section__header">
+        <div>
+          <p class="eyebrow">البيانات الأساسية</p>
+          <h2>اسم الطالب والصف</h2>
+          <p class="sub">أدخل اسمك للبدء في اختبارات الصف الرابع.</p>
+        </div>
+      </div>
+
+      <div class="student-form">
+        <label class="field">
+          <span>اسم الطالب</span>
+          <input id="studentNameInput" type="text" placeholder="اكتب اسمك هنا" />
+        </label>
+        <label class="field">
+          <span>الصف</span>
+          <input id="gradeInput" type="number" min="1" max="12" value="4" />
+          <p class="muted small">يمكنك تعديل الصف، وسيُستخدم في الرسائل والمشاركة.</p>
+        </label>
+        <label class="field">
+          <span>بريد ولي الأمر / المعلّم</span>
+          <input id="parentEmailInput" type="email" placeholder="example@mail.com" />
+          <p class="muted small">يتم الإرسال عبر تطبيق بريدك، ولا يتم حفظ البريد في أي خادم.</p>
+        </label>
+        <div class="hero__actions">
+          <a class="btn btn-primary" id="startBtn">ابدأ الاختبار</a>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="categoriesPanel" class="card hidden">
+      <div class="section__header">
+        <div>
+          <p class="eyebrow">الصف المختار</p>
+          <h2 id="selectedGradeLabel">الصف</h2>
+          <p class="sub">اختر فرعًا لبدء الاختبار.</p>
+        </div>
+              </div>
+      <div id="categoryButtons" class="grid category-grid"></div>
+    </section>
+
+    <section id="quizSection" class="card hidden">
+      <div class="section__header">
+        <div>
+          <p class="eyebrow">الأسئلة</p>
+          <h2 id="quizTitle">اختبار</h2>
+          <p class="sub" id="quizSubtitle"></p>
+          <div id="studentInfoChip" class="student-chip hidden"></div>
+        </div>
+        <div class="progress">
+          <div id="progressText" class="progress__text">سؤال 1 من 1</div>
+          <div class="progress__bar"><span id="progressFill"></span></div>
+        </div>
+      </div>
+
+      <div id="passageCard" class="passage-card hidden">
+        <p class="eyebrow">فقرة قرائية</p>
+        <h3 id="passageTitle"></h3>
+        <p id="passageText" class="passage-body"></p>
+      </div>
+
+      <div class="question-card">
+        <div class="question__meta">
+          <span id="questionType" class="badge">نوع السؤال</span>
+          <span id="questionCategory" class="badge badge--soft">فرع</span>
+        </div>
+        <h3 id="questionPrompt" class="question__text"></h3>
+        <div id="optionsContainer" class="options"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="btn btn-ghost" id="backToCategories">القائمة السابقة</button>
+        <div class="quiz-actions__nav">
+          <button class="btn" id="prevBtn">السابق</button>
+          <button class="btn" id="nextBtn">التالي</button>
+          <button class="btn btn-primary" id="submitBtn">إنهاء الاختبار</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="card hidden">
+      <div class="section__header">
+        <div>
+          <p class="eyebrow">النتيجة</p>
+          <h2>نتيجة الاختبار</h2>
+          <p class="sub">تفاصيل إجاباتك.</p>
+        </div>
+        <div class="score-pill" id="scoreSummary">0 / 0</div>
+      </div>
+      <p id="scoreMessage" class="lead"></p>
+      <div id="answersReview" class="answers-review"></div>
+      <div class="result-tools">
+        <div class="result-card">
+          <h3>إرسال النتيجة</h3>
+          <p class="muted small">يُستخدم البريد المدخل أعلاه، وسيُفتح تطبيق البريد لديك لإرسال الرسالة.</p>
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="sendEmailBtn">إرسال النتيجة للبريد</button>
+          </div>
+        </div>
+        <div class="result-card">
+          <h3>تنزيل أو طباعة</h3>
+          <div class="tool-actions">
+            <button class="btn" id="downloadTextBtn">تنزيل كملف نصي</button>
+            <button class="btn btn-ghost" id="printBtn">طباعة / حفظ PDF</button>
+          </div>
+        </div>
+        <div class="result-card">
+          <h3>مشاركة</h3>
+          <div class="tool-actions">
+            <button class="btn" id="copyResultBtn">نسخ النتيجة</button>
+            <button class="btn btn-ghost" id="whatsappShareBtn">مشاركة واتساب</button>
+          </div>
+        </div>
+      </div>
+      <div class="quiz-actions">
+        <button class="btn" id="retryBtn">إعادة المحاولة</button>
+        <button class="btn btn-primary" id="newTestBtn">اختبار جديد</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__content">
+      <p>منصة تعليمية تجريبية - تعمل بدون خادم أو قواعد بيانات.</p>
+      <p class="muted">تم التصميم خصيصًا للطلاب مع ألوان هادئة وخط واضح.</p>
+    </div>
+  </footer>
+</body>
+</html>
